@@ -27,6 +27,9 @@ button, input { font: inherit; }
 .demoBar .reopen { color: #e3332b; }
 @media (max-width: 760px) { .demoBar { font-size: 11px; bottom: 8px; } .demoBar button { padding: 6px 7px; } }
 /* Pop-up del Cyber Monday 2026: el diseño del correo (marcador LED de box).
+   Escritorio: a la izquierda, el marcador sobre la foto de la pista; a la
+   derecha, titular, texto, código, botón y suscripción. Móvil: el marcador
+   arriba y la foto de la pista debajo, como la pieza de redes (Ana, 27-11).
    Negro con marco blanco (como el póster de Black Week, para que se separe de
    la web oscura), dígitos LED rojos y verdes, rojo de acento en el botón.
    Tipografías del sitio: --fd / --fb; los LED usan Doto (en el componente). */
@@ -59,8 +62,8 @@ button, input { font: inherit; }
   --led-green: #2ef2a0;
   position: relative;
   display: grid;
-  grid-template-columns: 440px minmax(0, 1fr);
-  width: 1000px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 960px;
   max-width: 100%;
   max-height: calc(100vh - 56px);
   max-height: calc(100dvh - 56px);
@@ -104,18 +107,21 @@ button, input { font: inherit; }
   height: 18px;
 }
 
-/* Columna izquierda: marcador LED arriba y la foto debajo. */
+/* Columna izquierda: la foto de la pista a sangre y el marcador LED encima,
+   centrado. */
 .visual {
   position: relative;
   display: flex;
-  flex-direction: column;
-  min-height: 100%;
+  align-items: center;
+  justify-content: center;
+  min-height: 560px;
+  padding: 32px;
 }
 
 .panel {
   position: relative;
   z-index: 2;
-  margin: 24px 24px 0;
+  width: 100%;
   padding: 26px 18px 22px;
   text-align: center;
   background-color: #000;
@@ -188,10 +194,8 @@ button, input { font: inherit; }
 }
 
 .photo {
-  position: relative;
-  flex: 1;
-  min-height: 230px;
-  margin-top: -10px;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
 }
 .photo img {
@@ -207,13 +211,7 @@ button, input { font: inherit; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    var(--bg) 0%,
-    rgba(11, 12, 14, 0) 30%,
-    rgba(11, 12, 14, 0) 70%,
-    var(--bg) 100%
-  );
+  background: rgba(11, 12, 14, 0.35);
 }
 
 /* Columna derecha: titular, texto, código, botón y suscripción. */
@@ -221,12 +219,12 @@ button, input { font: inherit; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 56px 48px 40px 36px;
+  padding: 52px 40px 36px;
 }
 
 .title {
   font-family: var(--fd);
-  font-size: 60px;
+  font-size: 48px;
   font-weight: 900;
   line-height: 0.92;
   text-transform: uppercase;
@@ -316,6 +314,11 @@ button, input { font: inherit; }
 .btn2:hover {
   border-color: #fff;
 }
+/* Botón del 5 % más compacto: el campo del correo necesita el ancho. */
+.form .btn2 {
+  padding: 0 14px;
+  font-size: 13px;
+}
 .btn:disabled,
 .btn2:disabled {
   opacity: 0.6;
@@ -402,9 +405,16 @@ button, input { font: inherit; }
     height: 40px;
     background: rgba(0, 0, 0, 0.6);
   }
+  /* Como la pieza de redes: el marcador arriba y la foto debajo, entera. */
+  .visual {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
   .panel {
-    margin: 14px 14px 0;
     padding: 18px 10px 16px;
+    margin: 14px 14px 0;
+    width: auto;
   }
   .ledGreen {
     font-size: 15px;
@@ -425,9 +435,19 @@ button, input { font: inherit; }
     font-size: 24px;
   }
   .photo {
-    flex: none;
-    height: 130px;
-    min-height: 0;
+    position: relative;
+    inset: auto;
+    height: 190px;
+    margin-top: -12px;
+  }
+  .photo::after {
+    background: linear-gradient(
+      180deg,
+      var(--bg) 0%,
+      rgba(11, 12, 14, 0) 22%,
+      rgba(11, 12, 14, 0) 72%,
+      var(--bg) 100%
+    );
   }
   .content {
     padding: 0 20px 24px;
@@ -446,6 +466,9 @@ button, input { font: inherit; }
   }
   .form {
     flex-direction: column;
+  }
+  .form .btn2 {
+    padding: 14px;
   }
 }
 
@@ -482,7 +505,7 @@ button, input { font: inherit; }
 </div>
 <nav class="demoBar" aria-label="Idioma"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="fr" aria-pressed="false">FR</button><button type="button" data-lang="it" aria-pressed="false">IT</button><button type="button" data-lang="de" aria-pressed="false">DE</button><button type="button" data-lang="nl" aria-pressed="false">NL</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="en" aria-pressed="false">EN (.eu / .co.uk)</button><button type="button" class="reopen" id="reopen">Abrir de nuevo</button></nav>
 <script>
-const COPY = {"es": {"cyber": {"kicker": "Cyber Monday", "over": "Sobre el −20 %", "endsLabel": "Termina a las", "endsValue": "23:59", "title": "Último asalto.", "bodyBefore": "Hoy tu pista te sale ", "bodyStrong": "un 10 % más barata", "bodyAfter": ". Usa el código al pagar y súmalo al −20 %. Solo hasta las 23:59.", "codeLabel": "Tu código", "ctaLabel": "Usar mi 10 % extra", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "¿Buscas otra pista? Suscríbete y llévate un 5 % en pistas en stock.", "submitLabel": "Conseguir descuento", "fine": "No acumulable con las pistas exclusivas de la Black Week."}, "placeholder": "Tu correo electrónico", "url": "https://heroturfs.es/cesped-para-trineo"}, "fr": {"cyber": {"kicker": "Cyber Monday", "over": "En plus des −20 %", "endsLabel": "Fin à", "endsValue": "23h59", "title": "Dernier round.", "bodyBefore": "Aujourd’hui, ta piste te coûte ", "bodyStrong": "10 % de moins", "bodyAfter": ". Utilise le code au paiement, en plus des −20 %. Jusqu’à 23h59 seulement.", "codeLabel": "Ton code", "ctaLabel": "Profiter de mes 10 % en plus", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "Tu cherches une autre piste ? Inscris-toi et profite de 5 % sur les pistes en stock.", "submitLabel": "Obtenir ma réduction", "fine": "Non cumulable avec les pistes exclusives de la Black Week."}, "placeholder": "Ton adresse e-mail", "url": "https://heroturfs.fr/piste-de-sled"}, "it": {"cyber": {"kicker": "Cyber Monday", "over": "Extra sul −20%", "endsLabel": "Termina alle", "endsValue": "23:59", "title": "Ultimo round.", "bodyBefore": "Oggi la tua pista costa ", "bodyStrong": "un 10% in meno", "bodyAfter": ". Usa il codice al pagamento, in aggiunta al −20%. Solo fino alle 23:59.", "codeLabel": "Il tuo codice", "ctaLabel": "Usa il mio 10% extra", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "Cerchi un'altra pista? Iscriviti e ottieni il 5% sulle piste in stock.", "submitLabel": "Ottieni lo sconto", "fine": "Non cumulabile con le piste esclusive della Black Week."}, "placeholder": "La tua email", "url": "https://heroturfs.it/tappeto-per-slitta"}, "de": {"cyber": {"kicker": "Cyber Monday", "over": "Auf die −20 %", "endsLabel": "Endet um", "endsValue": "23:59", "title": "Letzte Runde.", "bodyBefore": "Heute bekommst du ", "bodyStrong": "10 % extra", "bodyAfter": " auf deine Bahn. Gib den Code beim Bezahlen ein, zusätzlich zu den −20 %. Nur bis 23:59 Uhr.", "codeLabel": "Dein Code", "ctaLabel": "Meine 10 % extra sichern", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "Suchst du eine andere Bahn? Melde dich an und spare 5 % auf Bahnen ab Lager.", "submitLabel": "Rabatt sichern", "fine": "Nicht mit den exklusiven Black-Week-Bahnen kombinierbar."}, "placeholder": "Deine E-Mail-Adresse", "url": "https://heroturfs.de/schlitten-teppich"}, "nl": {"cyber": {"kicker": "Cyber Monday", "over": "Bovenop de −20%", "endsLabel": "Eindigt om", "endsValue": "23:59", "title": "Laatste ronde.", "bodyBefore": "Vandaag krijg je ", "bodyStrong": "10% extra korting", "bodyAfter": " op je baan. Gebruik de code bij het afrekenen, bovenop de −20%. Alleen tot 23:59 uur.", "codeLabel": "Jouw code", "ctaLabel": "Mijn 10% extra gebruiken", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "Op zoek naar een andere baan? Schrijf je in en krijg 5% op banen uit voorraad.", "submitLabel": "Korting ontvangen", "fine": "Niet te combineren met de exclusieve Black Week-banen."}, "placeholder": "Je e-mailadres", "url": "https://heroturfs.nl/sled-track-kunstgras"}, "pt": {"cyber": {"kicker": "Cyber Monday", "over": "Sobre os −20%", "endsLabel": "Termina às", "endsValue": "23:59", "title": "Último assalto.", "bodyBefore": "Hoje, a tua pista fica ", "bodyStrong": "10% mais barata", "bodyAfter": ". Usa o código no pagamento, além dos −20%. Só até às 23:59.", "codeLabel": "O teu código", "ctaLabel": "Usar os meus 10% extra", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "Procuras outra pista? Subscreve e recebe 5% em pistas em stock.", "submitLabel": "Obter desconto", "fine": "Não acumulável com as pistas exclusivas da Black Week."}, "placeholder": "O teu email", "url": "https://heroturfs.pt/relva-para-sled"}, "en": {"cyber": {"kicker": "Cyber Monday", "over": "On top of −20%", "endsLabel": "Ends at · CET", "endsValue": "23:59", "title": "Final round.", "bodyBefore": "Today, take ", "bodyStrong": "an extra 10% off", "bodyAfter": " your track. Use the code at checkout, on top of the −20%. Until 23:59 CET only.", "codeLabel": "Your code", "ctaLabel": "Get my extra 10%", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "Looking for a different track? Sign up and get 5% off in-stock tracks.", "submitLabel": "Get my discount", "fine": "Can't be combined with the exclusive Black Week tracks."}, "placeholder": "Your email address", "url": "https://heroturfs.eu/sled-tracks"}};
+const COPY = {"es": {"cyber": {"kicker": "Cyber Monday", "over": "Sobre el −20 %", "endsLabel": "Termina a las", "endsValue": "23:59", "title": "Último asalto.", "bodyBefore": "Hoy tu pista te sale ", "bodyStrong": "un 10 % más barata", "bodyAfter": ". Usa el código al pagar y súmalo al −20 %.", "codeLabel": "Tu código", "ctaLabel": "Usar mi 10 % extra", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "¿Buscas otra pista? Suscríbete y llévate un 5 % en pistas en stock.", "submitLabel": "Conseguir descuento", "fine": "No acumulable con las pistas exclusivas de la Black Week."}, "placeholder": "Tu correo electrónico", "url": "https://heroturfs.es/cesped-para-trineo"}, "fr": {"cyber": {"kicker": "Cyber Monday", "over": "En plus des −20 %", "endsLabel": "Fin à", "endsValue": "23h59", "title": "Dernier round.", "bodyBefore": "Aujourd’hui, ta piste te coûte ", "bodyStrong": "10 % de moins", "bodyAfter": ". Utilise le code au paiement, en plus des −20 %.", "codeLabel": "Ton code", "ctaLabel": "Profiter de mes 10 % en plus", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "Tu cherches une autre piste ? Inscris-toi et profite de 5 % sur les pistes en stock.", "submitLabel": "Obtenir ma réduction", "fine": "Non cumulable avec les pistes exclusives de la Black Week."}, "placeholder": "Ton adresse e-mail", "url": "https://heroturfs.fr/piste-de-sled"}, "it": {"cyber": {"kicker": "Cyber Monday", "over": "Extra sul −20%", "endsLabel": "Termina alle", "endsValue": "23:59", "title": "Ultimo round.", "bodyBefore": "Oggi la tua pista costa ", "bodyStrong": "un 10% in meno", "bodyAfter": ". Usa il codice al pagamento, in aggiunta al −20%.", "codeLabel": "Il tuo codice", "ctaLabel": "Usa il mio 10% extra", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "Cerchi un'altra pista? Iscriviti e ottieni il 5% sulle piste in stock.", "submitLabel": "Ottieni lo sconto", "fine": "Non cumulabile con le piste esclusive della Black Week."}, "placeholder": "La tua email", "url": "https://heroturfs.it/tappeto-per-slitta"}, "de": {"cyber": {"kicker": "Cyber Monday", "over": "Auf die −20 %", "endsLabel": "Endet um", "endsValue": "23:59", "title": "Letzte Runde.", "bodyBefore": "Heute bekommst du ", "bodyStrong": "10 % extra", "bodyAfter": " auf deine Bahn. Gib den Code beim Bezahlen ein, zusätzlich zu den −20 %.", "codeLabel": "Dein Code", "ctaLabel": "Meine 10 % extra sichern", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "Suchst du eine andere Bahn? Melde dich an und spare 5 % auf Bahnen ab Lager.", "submitLabel": "Rabatt sichern", "fine": "Nicht mit den exklusiven Black-Week-Bahnen kombinierbar."}, "placeholder": "Deine E-Mail-Adresse", "url": "https://heroturfs.de/schlitten-teppich"}, "nl": {"cyber": {"kicker": "Cyber Monday", "over": "Bovenop de −20%", "endsLabel": "Eindigt om", "endsValue": "23:59", "title": "Laatste ronde.", "bodyBefore": "Vandaag krijg je ", "bodyStrong": "10% extra korting", "bodyAfter": " op je baan. Gebruik de code bij het afrekenen, bovenop de −20%.", "codeLabel": "Jouw code", "ctaLabel": "Mijn 10% extra gebruiken", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "Op zoek naar een andere baan? Schrijf je in en krijg 5% op banen uit voorraad.", "submitLabel": "Korting ontvangen", "fine": "Niet te combineren met de exclusieve Black Week-banen."}, "placeholder": "Je e-mailadres", "url": "https://heroturfs.nl/sled-track-kunstgras"}, "pt": {"cyber": {"kicker": "Cyber Monday", "over": "Sobre os −20%", "endsLabel": "Termina às", "endsValue": "23:59", "title": "Último assalto.", "bodyBefore": "Hoje, a tua pista fica ", "bodyStrong": "10% mais barata", "bodyAfter": ". Usa o código no pagamento, além dos −20%.", "codeLabel": "O teu código", "ctaLabel": "Usar os meus 10% extra", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "Procuras outra pista? Subscreve e recebe 5% em pistas em stock.", "submitLabel": "Obter desconto", "fine": "Não acumulável com as pistas exclusivas da Black Week."}, "placeholder": "O teu email", "url": "https://heroturfs.pt/relva-para-sled"}, "en": {"cyber": {"kicker": "Cyber Monday", "over": "On top of −20%", "endsLabel": "Ends at · CET", "endsValue": "23:59", "title": "Final round.", "bodyBefore": "Today, take ", "bodyStrong": "an extra 10% off", "bodyAfter": " your track. Use the code at checkout, on top of the −20%.", "codeLabel": "Your code", "ctaLabel": "Get my extra 10%", "teaserText": "Cyber Monday"}, "live": {"subscribeText": "Looking for a different track? Sign up and get 5% off in-stock tracks.", "submitLabel": "Get my discount", "fine": "Can't be combined with the exclusive Black Week tracks."}, "placeholder": "Your email address", "url": "https://heroturfs.eu/sled-tracks"}};
 function show(lang) {
   const c = COPY[lang];
   document.documentElement.lang = lang;
